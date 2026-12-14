@@ -4,11 +4,12 @@
  * Content from the Student Council Town Hall of 2 Oct 2026, which introduced the
  * badge alongside MIM2MIM Tutoring ("Every tutor earns a Contributor Badge").
  *
- * EDIT HERE to change what counts or how it works. `nominateForm` takes the
- * Qualtrics link once it exists; until then the page says so rather than
- * showing a dead button.
+ * EDIT HERE to change what counts or how it works. `nominateForm` is the Microsoft Form
+ * (owner Emilie, created 14 Dec 2026, four questions, INSEAD sign-in). Set it to
+ * null and the page says the form is not open rather than showing a dead button.
  */
-export const nominateForm: string | null = null;
+export const nominateForm: string | null =
+  'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=wPeN2eeJ-Ea3q3L-H22CH5-iuYN6LoxFhjmub00HN9dUOFlDRU1TRks2SExRVFo2RTQzMTNBWEZWNy4u';
 
 /** What the badge is for, in one paragraph on the page. */
 export const intro =
