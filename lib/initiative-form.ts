@@ -16,7 +16,7 @@
  * "Propose an initiative" link on the site goes straight to it. The long
  * template below stays as the PDF / reference version.
  */
-export const msForm = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=wPeN2eeJ-Ea3q3L-H22CH5-iuYN6LoxFhjmub00HN9dUQ0VNMlM2WkFUNVo5SFNMWDZMRk5ER1VTSC4u';
+export const msForm = 'https://forms.cloud.microsoft/Pages/ResponsePage.aspx?id=wPeN2eeJ-Ea3q3L-H22CH5-iuYN6LoxFhjmub00HN9dURUFFVlBJOVFCTTc4VlM0M01GTDQ0NVkyMC4u';
 
 export type Field = {
   id: string;
