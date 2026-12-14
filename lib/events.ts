@@ -272,12 +272,10 @@ export const events: CohortEvent[] = [
     group: 'cohort',
   },
   {
-    when: 'Sign up by Sat 5 Dec',
-    sortKey: '2026-12-05',
+    when: 'Wed 16 Dec · from 18:30',
+    sortKey: '2026-12-16',
     title: 'Secret Santa',
-    note: 'Whole cohort. €20 max. The exchange is during the practicals; date and venue to be confirmed.',
-    href: 'https://forms.cloud.microsoft/e/4kXs7d6EwM',
-    cta: 'Sign up',
+    note: 'Whole cohort. €20 max. The gift exchange is on the same evening as the gingerbread decorating.',
     group: 'cohort',
   },
   {
