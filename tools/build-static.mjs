@@ -227,6 +227,8 @@ const ARROW =
 
 const HUB = 'https://edav8.github.io/MIM28/';
 const SKI = 'https://edav8.github.io/insead-ski-trip/';
+// The Council's merch shop runs on HelloAsso; the /shop/ page embeds its order form.
+const SHOP = 'https://www.helloasso.com/associations/mim-council-insead/boutiques/insead-collection-2027';
 
 function head(title, description, prefix) {
   return `<!doctype html>
@@ -397,6 +399,7 @@ function footer(prefix) {
   <nav class="footer-links">
     <a href="${HUB}" target="_blank" rel="noreferrer">Course Hub ${ARROW}</a>
     <a href="${SKI}" target="_blank" rel="noreferrer">Ski trip ${ARROW}</a>
+    <a href="${prefix}shop/">Shop ${ARROW}</a>
   </nav>
 </footer>
 ${NAV_SCRIPT}${BIRTHDAY_SCRIPT}
@@ -935,6 +938,44 @@ ${m.events.map((ev) => eventRow(ev)).join('\n')}
 ${footer(prefix)}`;
 }
 
+function shopPage() {
+  const prefix = '../';
+  return `${head(
+    'INSEAD Collection 2027 · The Salamanders',
+    'The MIM’28 merch shop: scarf, baby-T, socks and zip-up. Every euro goes to the Student Council.',
+    prefix,
+  )}
+<main>
+${header(prefix, 'student-life')}
+<section class="page-intro" style="--accent:${pillarColours['student-life'].accent}">
+  <p class="eyebrow">STUDENT LIFE</p>
+  <h1>INSEAD Collection 2027</h1>
+  <p class="page-lede">
+    Designed by the cohort: the INSEAD scarf in three colours, a baby-T, socks and a zip-up.
+    Every euro goes to the Student Council and its next projects. Pre-order below and collect
+    on campus in Fontainebleau or Singapore. Shipping from campus is available on request.
+  </p>
+  <p><a class="cta" href="${SHOP}" target="_blank" rel="noreferrer">Open the shop on HelloAsso ${ARROW}</a></p>
+</section>
+<section class="guide-next shop">
+  <img class="shop-visual" src="${prefix}images/shop/insead-collection-2027.jpg" alt="The INSEAD scarf in green, white and black" width="1600" height="900" loading="lazy">
+  <iframe id="haWidget" class="shop-widget" title="INSEAD Collection 2027 order form"
+    src="${SHOP}/widget" allowtransparency="true" scrolling="auto"></iframe>
+  <p class="caption-line">Payment is handled securely by HelloAsso. The form not loading?
+    <a class="inline-link" href="${SHOP}" target="_blank" rel="noreferrer">Order on HelloAsso directly ${ARROW}</a></p>
+</section>
+<script>
+// HelloAsso posts the form's height so the frame can grow instead of scrolling inside itself.
+addEventListener('message', (ev) => {
+  if (!/helloasso\.com$/.test(new URL(ev.origin).hostname)) return;
+  const h = ev.data && ev.data.height;
+  const f = document.getElementById('haWidget');
+  if (f && Number.isFinite(h) && h > 200) f.style.height = h + 'px';
+});
+</script>
+${footer(prefix)}`;
+}
+
 function tutoringPage() {
   const prefix = '../';
   return `${head(
@@ -1191,6 +1232,8 @@ await mkdir(join(out, 'careers'), { recursive: true });
 await writeFile(join(out, 'careers/index.html'), careersPage());
 await mkdir(join(out, 'student-life'), { recursive: true });
 await writeFile(join(out, 'student-life/index.html'), studentLifePage());
+await mkdir(join(out, 'shop'), { recursive: true });
+await writeFile(join(out, 'shop/index.html'), shopPage());
 await mkdir(join(out, 'tutoring'), { recursive: true });
 await writeFile(join(out, 'tutoring/index.html'), tutoringPage());
 // Calendar files collected while the pages above were rendered.

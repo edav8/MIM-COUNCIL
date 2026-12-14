@@ -44,6 +44,7 @@ export const pillars: Pillar[] = [
         note: 'Les Ménuires, from 4 Jan',
       },
       { label: "What's on", href: '/student-life/', note: 'Every event, month by month' },
+      { label: 'Shop: INSEAD Collection 2027', href: '/shop/', note: 'Scarf, baby-T, socks, zip-up' },
     ],
   },
   {
