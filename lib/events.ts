@@ -306,7 +306,7 @@ export const events: CohortEvent[] = [
     when: 'Wed 16 Dec · from 18:30',
     sortKey: '2026-12-16',
     title: 'Gingerbread Decorating Workshop',
-    note: 'Decorate gingerbread cookies and houses. Limited places — more details next week.',
+    note: 'Decorate gingerbread cookies and houses. Limited places — confirm in the poll in the Announcements chat.',
     group: 'cohort',
   },
   {
